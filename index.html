@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NourAI — Assistante IA pour la prise de rendez-vous 24/7</title>
+<meta name="description" content="NourAI répond à vos clients, présente vos services et confirme les rendez-vous automatiquement, 24h/24, en arabe, français et anglais." />
+<meta property="og:title" content="NourAI — Assistante IA 24/7" />
+<meta property="og:description" content="Votre agenda se remplit pendant que vous travaillez. RDV confirmés automatiquement." />
+<meta property="og:type" content="website" />
+<link rel="canonical" href="https://www.nourai.site/" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['Syne', 'sans-serif'],
+          sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        },
+        colors: {
+          background: '#ffffff',
+          foreground: '#0b1220',
+          card: '#f6f8fb',
+          muted: '#eef2f7',
+          'muted-foreground': '#5b6577',
+          border: '#e4e9f0',
+          primary: '#3b82f6',
+          'primary-foreground': '#ffffff',
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: #ffffff; color: #0b1220; }
+  .font-display { font-family: 'Syne', sans-serif; }
+  @keyframes ping { 75%,100% { transform: scale(2); opacity: 0; } }
+  .animate-ping { animation: ping 1.5s cubic-bezier(0,0,0.2,1) infinite; }
+</style>
+</head>
+<body class="min-h-screen bg-background">
+
+<!-- NAV -->
+<header class="sticky top-0 z-50 w-full border-b border-border/60 bg-white/80 backdrop-blur-xl">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-10">
+    <a href="#" class="flex items-center gap-2">
+      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+      </div>
+      <span class="font-display text-lg font-bold tracking-tight text-foreground">NourAI</span>
+    </a>
+    <nav class="hidden items-center gap-8 md:flex">
+      <a href="#fonctionnement" class="text-sm font-medium text-muted-foreground hover:text-foreground">Fonctionnement</a>
+      <a href="#secteurs" class="text-sm font-medium text-muted-foreground hover:text-foreground">Secteurs</a>
+      <a href="#tarifs" class="text-sm font-medium text-muted-foreground hover:text-foreground">Tarifs</a>
+    </nav>
+    <a href="#contact" class="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5">
+      Démo gratuite →
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative overflow-hidden px-6 py-20 lg:px-10 lg:py-28">
+  <div class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute left-1/4 top-0 h-[500px] w-[500px] rounded-full bg-primary/5 blur-3xl"></div>
+    <div class="absolute right-0 top-1/3 h-[400px] w-[400px] rounded-full bg-primary/10 blur-3xl"></div>
+  </div>
+  <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 lg:grid-cols-2">
+    <div class="space-y-10">
+      <div class="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-primary"></span>
+        </span>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-primary">Assistante IA · Disponible 24h/24</span>
+      </div>
+      <div class="space-y-6">
+        <h1 class="font-display text-6xl font-extrabold tracking-tighter text-foreground md:text-7xl xl:text-8xl" style="line-height:.95">
+          Votre agenda <br /><span class="text-primary">se remplit.</span>
+        </h1>
+        <p class="max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+          NourAI répond à vos clients, présente vos services et confirme leurs rendez-vous — automatiquement, à toute heure, sans secrétaire.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href="#contact" class="inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-4 font-semibold text-white shadow-lg transition-all hover:-translate-y-1">Voir la démo gratuite →</a>
+        <a href="#fonctionnement" class="inline-flex items-center rounded-xl border border-border bg-card px-8 py-4 font-semibold text-foreground hover:bg-muted">Comment ça marche ?</a>
+      </div>
+      <div class="grid grid-cols-2 gap-4 border-t border-border pt-6">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-primary">🕐</div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-muted-foreground">Disponibilité</p>
+            <p class="text-sm font-semibold text-foreground">Disponible à 23h47</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-primary">📈</div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-muted-foreground">Efficacité</p>
+            <p class="text-sm font-semibold text-foreground">−70% d'appels entrants</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative flex items-center justify-center">
+      <div class="absolute inset-0 rotate-3 rounded-[40px] bg-gradient-to-tr from-primary/10 to-transparent"></div>
+      <div class="relative z-10 aspect-square w-full max-w-[520px] overflow-hidden rounded-[32px] border border-white/50 bg-muted p-8 shadow-2xl shadow-primary/10">
+        <div class="mb-8 flex items-center justify-between">
+          <div class="flex gap-1.5">
+            <div class="h-3 w-3 rounded-full bg-white/60"></div>
+            <div class="h-3 w-3 rounded-full bg-white/60"></div>
+            <div class="h-3 w-3 rounded-full bg-white/60"></div>
+          </div>
+          <div class="rounded bg-white/60 px-3 py-1 text-[10px] font-bold text-muted-foreground">nour-ai.dashboard</div>
+        </div>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between rounded-2xl border border-card bg-card p-4 shadow-sm">
+            <div class="flex items-center gap-4">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 font-mono text-xs font-bold text-primary">ML</div>
+              <div>
+                <p class="text-sm font-bold text-foreground">Marc Lefebvre</p>
+                <p class="text-xs text-muted-foreground">Consultation initiale</p>
+              </div>
+            </div>
+            <span class="rounded bg-green-50 px-2 py-1 text-[10px] font-bold uppercase text-green-600">Confirmé</span>
+          </div>
+          <div class="flex items-center justify-between rounded-2xl border border-white/40 bg-white/60 p-4 opacity-80">
+            <div class="flex items-center gap-4">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 font-mono text-xs font-bold text-primary">JD</div>
+              <div>
+                <p class="text-sm font-bold text-foreground">Julie Dubois</p>
+                <p class="text-xs text-muted-foreground">Suivi de projet</p>
+              </div>
+            </div>
+            <span class="rounded bg-primary/10 px-2 py-1 text-[10px] font-bold uppercase text-primary">14:30</span>
+          </div>
+          <div class="ml-auto mt-10 max-w-[85%] rounded-2xl rounded-tr-none bg-primary p-4 text-white shadow-lg">
+            <p class="text-sm leading-relaxed">Bonjour ! J'ai un créneau libre vendredi à 10h. Cela vous convient ?</p>
+          </div>
+          <div class="max-w-[70%] rounded-2xl rounded-tl-none bg-white p-4 text-foreground shadow-sm">
+            <p class="text-sm leading-relaxed">Oui, parfait. Merci !</p>
+          </div>
+        </div>
+        <div class="absolute bottom-6 right-6 flex items-center gap-2 rounded-full border border-border bg-white px-4 py-2 shadow-xl">
+          🌐 <span class="text-xs font-bold text-foreground">AR · FR · EN</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="border-y border-border bg-card px-6 py-16 lg:px-10">
+  <div class="mx-auto grid max-w-7xl grid-cols-2 gap-8 md:grid-cols-4">
+    <div class="text-center md:text-left"><div class="font-display text-5xl font-extrabold tracking-tighter text-foreground md:text-6xl">−70%</div><div class="mt-2 text-sm text-muted-foreground">d'appels entrants</div></div>
+    <div class="text-center md:text-left"><div class="font-display text-5xl font-extrabold tracking-tighter text-foreground md:text-6xl">24/7</div><div class="mt-2 text-sm text-muted-foreground">disponibilité continue</div></div>
+    <div class="text-center md:text-left"><div class="font-display text-5xl font-extrabold tracking-tighter text-foreground md:text-6xl">48h</div><div class="mt-2 text-sm text-muted-foreground">pour être opérationnel</div></div>
+    <div class="text-center md:text-left"><div class="font-display text-5xl font-extrabold tracking-tighter text-foreground md:text-6xl">×3</div><div class="mt-2 text-sm text-muted-foreground">RDV convertis</div></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="fonctionnement" class="px-6 py-24 lg:px-10 lg:py-32">
+  <div class="mx-auto max-w-7xl">
+    <div class="mb-16 max-w-2xl">
+      <p class="mb-4 text-xs font-bold uppercase tracking-widest text-primary">Fonctionnement</p>
+      <h2 class="font-display text-4xl font-extrabold tracking-tighter text-foreground md:text-6xl" style="line-height:1">
+        De l'installation à votre <span class="text-primary">premier RDV en 48h.</span>
+      </h2>
+      <p class="mt-6 text-lg text-muted-foreground">Pas de technique, pas de formation. Vous nous donnez vos infos, on s'occupe du reste.</p>
+    </div>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div class="group relative flex flex-col rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+        <div class="mb-6 flex items-start justify-between">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary text-xl">⚙️</div>
+          <span class="font-display text-3xl font-extrabold text-muted">01</span>
+        </div>
+        <h3 class="mb-2 text-lg font-bold text-foreground">On configure ensemble</h3>
+        <p class="mb-6 flex-1 text-sm leading-relaxed text-muted-foreground">Vos services, tarifs, créneaux. On personnalise l'IA à votre image en un appel de 30 min.</p>
+        <div class="border-t border-border pt-4"><span class="text-[10px] font-bold uppercase tracking-widest text-primary">Jour 1</span></div>
+      </div>
+      <div class="group relative flex flex-col rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+        <div class="mb-6 flex items-start justify-between">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary text-xl">💻</div>
+          <span class="font-display text-3xl font-extrabold text-muted">02</span>
+        </div>
+        <h3 class="mb-2 text-lg font-bold text-foreground">On intègre sur votre site</h3>
+        <p class="mb-6 flex-1 text-sm leading-relaxed text-muted-foreground">Un copier-coller suffit. Compatible avec tous les sites web, ou on le fait pour vous.</p>
+        <div class="border-t border-border pt-4"><span class="text-[10px] font-bold uppercase tracking-widest text-primary">Jour 2</span></div>
+      </div>
+      <div class="group relative flex flex-col rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+        <div class="mb-6 flex items-start justify-between">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary text-xl">💬</div>
+          <span class="font-display text-3xl font-extrabold text-muted">03</span>
+        </div>
+        <h3 class="mb-2 text-lg font-bold text-foreground">L'IA accueille vos clients</h3>
+        <p class="mb-6 flex-1 text-sm leading-relaxed text-muted-foreground">Elle répond, conseille, oriente et confirme les RDV — en votre nom, avec votre ton.</p>
+        <div class="border-t border-border pt-4"><span class="text-[10px] font-bold uppercase tracking-widest text-primary">Dès jour 3</span></div>
+      </div>
+      <div class="group relative flex flex-col rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+        <div class="mb-6 flex items-start justify-between">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary text-xl">📊</div>
+          <span class="font-display text-3xl font-extrabold text-muted">04</span>
+        </div>
+        <h3 class="mb-2 text-lg font-bold text-foreground">Vous suivez en temps réel</h3>
+        <p class="mb-6 flex-1 text-sm leading-relaxed text-muted-foreground">Tableau de bord : RDV pris, messages traités, taux de conversion. Tout est visible.</p>
+        <div class="border-t border-border pt-4"><span class="text-[10px] font-bold uppercase tracking-widest text-primary">En continu</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section id="secteurs" class="bg-card px-6 py-24 lg:px-10 lg:py-32">
+  <div class="mx-auto max-w-7xl">
+    <div class="mb-16 max-w-2xl">
+      <p class="mb-4 text-xs font-bold uppercase tracking-widest text-primary">Secteurs</p>
+      <h2 class="font-display text-4xl font-extrabold tracking-tighter text-foreground md:text-6xl" style="line-height:1">
+        Pour tout professionnel <span class="text-primary">qui prend des rendez-vous.</span>
+      </h2>
+      <p class="mt-6 text-lg text-muted-foreground">NourAI s'adapte au vocabulaire, au ton et aux services de chaque métier.</p>
+    </div>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="group flex items-center gap-4 rounded-2xl border border-border bg-white p-5 hover:border-primary/40 hover:shadow-md"><div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary text-xl">🩺</div><div><h3 class="font-bold text-foreground">Cabinets médicaux</h3><p class="text-sm text-muted-foreground">Consultations, suivis, rappels</p></div></div>
+      <div class="group flex items-center gap-4 rounded-2xl border border-border bg-white p-5 hover:border-primary/40 hover:shadow-md"><div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary text-xl">⚖️</div><div><h3 class="font-bold text-foreground">Avocats & notaires</h3><p class="text-sm text-muted-foreground">Premiers RDV, qualification</p></div></div>
+      <div class="group flex items-center gap-4 rounded-2xl border border-border bg-white p-5 hover:border-primary/40 hover:shadow-md"><div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary text-xl">✂️</div><div><h3 class="font-bold text-foreground">Salons & esthétique</h3><p class="text-sm text-muted-foreground">Réservation, prestations</p></div></div>
+      <div class="group flex items-center gap-4 rounded-2xl border border-border bg-white p-5 hover:border-primary/40 hover:shadow-md"><div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary text-xl">🎓</div><div><h3 class="font-bold text-foreground">Coachs & formateurs</h3><p class="text-sm text-muted-foreground">Sessions, découverte</p></div></div>
+      <div class="group flex items-center gap-4 rounded-2xl border border-border bg-white p-5 hover:border-primary/40 hover:shadow-md"><div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary text-xl">🏋️</div><div><h3 class="font-bold text-foreground">Salles de sport</h3><p class="text-sm text-muted-foreground">Cours, essais gratuits</p></div></div>
+      <div class="group flex items-center gap-4 rounded-2xl border border-border bg-white p-5 hover:border-primary/40 hover:shadow-md"><div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary text-xl">🏢</div><div><h3 class="font-bold text-foreground">Agences immobilières</h3><p class="text-sm text-muted-foreground">Visites, estimations</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="tarifs" class="px-6 py-24 lg:px-10 lg:py-32">
+  <div class="mx-auto max-w-7xl">
+    <div class="mb-16 max-w-2xl">
+      <p class="mb-4 text-xs font-bold uppercase tracking-widest text-primary">Tarifs</p>
+      <h2 class="font-display text-4xl font-extrabold tracking-tighter text-foreground md:text-6xl" style="line-height:1">
+        Une formule <span class="text-primary">pour chaque rythme.</span>
+      </h2>
+      <p class="mt-6 text-lg text-muted-foreground">Pas d'engagement. Annulez quand vous voulez.</p>
+    </div>
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div class="relative flex flex-col rounded-3xl border border-border bg-card p-8">
+        <h3 class="font-display text-2xl font-bold text-foreground">Starter</h3>
+        <p class="mt-2 text-sm text-muted-foreground">Pour les indépendants qui démarrent.</p>
+        <div class="mt-6 flex items-baseline gap-1"><span class="font-display text-5xl font-extrabold tracking-tighter text-foreground">49€</span><span class="text-sm text-muted-foreground">/ mois</span></div>
+        <ul class="mt-8 flex-1 space-y-3 text-sm">
+          <li class="flex items-start gap-3"><span class="text-primary">✓</span><span class="text-foreground">Jusqu'à 100 RDV/mois</span></li>
+          <li class="flex items-start gap-3"><span class="text-primary">✓</span><span class="text-foreground">1 langue</span></li>
+          <li class="flex items-start gap-3"><span class="text-primary">✓</span><span class="text-foreground">Intégration site web</span></li>
+          <li class="flex items-start gap-3"><span class="text-primary">✓</span><span class="text-foreground">Support email</span></li>
+        </ul>
+        <a href="#contact" class="mt-8 inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-6 py-3 font-semibold text-foreground hover:bg-muted">Commencer →</a>
+      </div>
+      <div class="relative flex flex-col rounded-3xl border border-primary bg-foreground p-8 text-white shadow-2xl shadow-primary/20 lg:-translate-y-4">
+        <div class="absolute -top-3 left-8 rounded-full bg-primary px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white">Recommandé</div>
+        <h3 class="font-display text-2xl font-bold">Pro</h3>
+        <p class="mt-2 text-sm text-white/70">La formule la plus choisie par les pros.</p>
+        <div class="mt-6 flex items-baseline gap-1"><span class="font-display text-5xl font-extrabold tracking-tighter">99€</span><span class="text-sm text-white/60">/ mois</span></div>
+        <ul class="mt-8 flex-1 space-y-3 text-sm">
+          <li class="flex items-start gap-3"><span class="text-primary">✓</span><span class="text-white/90">RDV illimités</span></li>
+          <li class="flex items-start gap-3"><span class="text-primary">✓</span><span class="text-white/90">3 langues (AR · FR · EN)</span></li>
+          <li class="flex items-start gap-3"><span class="text-primary">✓</span><span class="text-white/90">Tableau de bord temps réel</span></li>
+          <li class="flex items-start gap-3"><span class="text-primary">✓</span><span class="text-white/90">Personnalisation du ton</span></li>
+          <li class="flex items-start gap-3"><span class="text-primary">✓</span><span class="text-white/90">Support prioritaire</span></li>
+        </ul>
+        <a href="#contact" class="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-white hover:-translate-y-0.5">Essai gratuit 14 jours →</a>
+      </div>
+      <div class="relative flex flex-col rounded-3xl border border-border bg-card p-8">
+        <h3 class="font-display text-2xl font-bold text-foreground">Cabinet</h3>
+        <p class="mt-2 text-sm text-muted-foreground">Pour les équipes et structures multi-sites.</p>
+        <div class="mt-6 flex items-baseline gap-1"><span class="font-display text-5xl font-extrabold tracking-tighter text-foreground">Sur devis</span></div>
+        <ul class="mt-8 flex-1 space-y-3 text-sm">
+          <li class="flex items-start gap-3"><span class="text-primary">✓</span><span class="text-foreground">Multi-praticiens</span></li>
+          <li class="flex items-start gap-3"><span class="text-primary">✓</span><span class="text-foreground">Intégration agenda existant</span></li>
+          <li class="flex items-start gap-3"><span class="text-primary">✓</span><span class="text-foreground">API & webhooks</span></li>
+          <li class="flex items-start gap-3"><span class="text-primary">✓</span><span class="text-foreground">Account manager</span></li>
+        </ul>
+        <a href="#contact" class="mt-8 inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-6 py-3 font-semibold text-foreground hover:bg-muted">Nous contacter →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="px-6 py-24 lg:px-10 lg:py-32">
+  <div class="mx-auto max-w-5xl overflow-hidden rounded-[36px] border border-border bg-foreground p-10 text-white md:p-16">
+    <div class="grid grid-cols-1 items-center gap-10 md:grid-cols-5">
+      <div class="md:col-span-3">
+        <p class="mb-4 text-xs font-bold uppercase tracking-widest text-primary">Démo gratuite</p>
+        <h2 class="font-display text-4xl font-extrabold tracking-tighter md:text-5xl" style="line-height:1">
+          Voyez NourAI répondre <span class="text-primary">à vos vrais clients.</span>
+        </h2>
+        <p class="mt-6 max-w-xl text-white/70">30 minutes pour configurer votre démo. Testez-la en conditions réelles. Sans engagement, sans carte bancaire.</p>
+      </div>
+      <div class="md:col-span-2">
+        <a href="mailto:contact@nourai.site" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 text-base font-semibold text-white shadow-xl shadow-primary/30 hover:-translate-y-0.5">Réserver ma démo →</a>
+        <p class="mt-4 text-center text-xs text-white/50">Réponse sous 24h ouvrées</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-border px-6 py-10 lg:px-10">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row">
+    <div class="flex items-center gap-2">
+      <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-white">✦</div>
+      <span class="font-display font-bold text-foreground">NourAI</span>
+      <span class="text-sm text-muted-foreground">— Assistante IA 24/7</span>
+    </div>
+    <p class="text-xs text-muted-foreground">© <span id="y"></span> NourAI. Tous droits réservés.</p>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+
+</body>
+</html>
